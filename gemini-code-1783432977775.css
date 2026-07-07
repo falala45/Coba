@@ -1,0 +1,339 @@
+/* style.css */
+/* ==================================================
+   GLOBAL CORE DESIGN ARCHITECTURE
+   ================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    /* ====================================== REPLACE BACKGROUND COLOR HERE ====================================== */
+    background-color: #000000; 
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==================================================
+   TYPOGRAPHY SPECIFICATION MATRIX
+   ================================================== */
+.main-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 2.8rem;
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+    line-height: 1.25;
+}
+
+.main-title.italic {
+    font-style: italic;
+}
+
+.nested-title {
+    font-size: 2.4rem;
+}
+
+.body-desc {
+    font-weight: 300;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+}
+
+.text-dim {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.element-mb-layout {
+    margin-bottom: 2.5rem;
+}
+
+/* ==================================================
+   CORE LAYER VIEWPORT NAVIGATION ENGINE
+   ================================================== */
+.page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.9s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 1;
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+}
+
+.app-card {
+    max-width: 640px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Invisible structural layer wrapping the background music node */
+#audio-system-layer {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* ==================================================
+   PREMIUM CONTROL ELEMENTS (ROUNDED & PREMIUM)
+   ================================================== */
+.pin-field-wrapper {
+    margin: 2.5rem 0;
+    width: 100%;
+    max-width: 180px;
+    position: relative;
+}
+
+#app-pin-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    font-size: 1.6rem;
+    text-align: center;
+    padding: 8px 0;
+    letter-spacing: 10px;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    transition: border-color 0.4s ease;
+}
+
+#app-pin-input:focus {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.error-msg {
+    color: rgba(255, 77, 77, 0.85);
+    font-size: 0.85rem;
+    margin-top: 12px;
+    font-weight: 300;
+    position: absolute;
+    width: 100%;
+    left: 0;
+    transition: opacity 0.3s ease;
+}
+
+.hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* Rounded Button Engine Layout */
+.action-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    padding: 14px 40px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border-radius: 50px; /* Premium Rounded Constraint */
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    outline: none;
+    text-transform: uppercase;
+}
+
+.action-btn:hover {
+    border-color: rgba(255, 255, 255, 1);
+    background-color: #ffffff;
+    color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.08);
+}
+
+.action-btn:active {
+    transform: translateY(0);
+}
+
+.action-btn-accent {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.navigation-hub {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 300px;
+    margin-top: 3.5rem;
+}
+
+.menu-nav-btn {
+    width: 100%;
+    padding: 16px 24px;
+}
+
+/* ==================================================
+   SCENE RUNTIME VISUAL ELEMENTS
+   ================================================== */
+/* Page 2: Counter Graphics Core */
+.counter-metric {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 7rem;
+    font-weight: 200;
+    transition: opacity 0.5s ease;
+}
+
+.date-metric {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    letter-spacing: 1px;
+    transition: opacity 0.8s ease;
+}
+
+/* Video Containers Responsive Scaling Frame */
+.responsive-video-box {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    aspect-ratio: 16 / 9;
+    margin: 2.5rem 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.responsive-video-box iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Page 5: Letter Presentation Glassmorphism Box */
+.premium-glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 3.5rem 2.5rem;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 480px;
+    margin-bottom: 2rem;
+    transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.letter-body-content {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 2.5rem;
+}
+
+.letter-body-content p {
+    margin-bottom: 1.5rem;
+}
+
+.letter-prominent-text {
+    font-size: 1.8rem;
+    font-style: italic;
+    color: #ffffff;
+    margin: 2rem 0 !important;
+}
+
+.letter-sign-off {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 0.2rem !important;
+}
+
+.letter-author-tag {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ==================================================
+   DISCRETE INTERIOR STAGE FADE SEQUENCES
+   ================================================== */
+.stage-fade {
+    opacity: 0;
+    animation: runtimeStageFadeIn 1.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.delay-v1 {
+    animation-delay: 0.4s;
+}
+
+.delay-v2 {
+    animation-delay: 0.9s;
+}
+
+@keyframes runtimeStageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================================================
+   ADAPTIVE MEDIA BREAKPOINT ARCHITECTURE
+   ================================================== */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 2.2rem;
+    }
+    .nested-title {
+        font-size: 1.9rem;
+    }
+    .counter-metric {
+        font-size: 5rem;
+    }
+    .date-metric {
+        font-size: 2.2rem;
+    }
+    .action-btn {
+        padding: 12px 32px;
+        font-size: 0.8rem;
+    }
+    .premium-glass-card {
+        padding: 2.2rem 1.5rem;
+    }
+    .letter-body-content {
+        font-size: 1.25rem;
+    }
+}

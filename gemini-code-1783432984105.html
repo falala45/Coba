@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Satrio 🤍</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Poppins:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="audio-system-layer">
+        <div id="global-bg-player"></div>
+    </div>
+
+    <section id="page-password" class="page active">
+        <div class="app-card text-center">
+            <h1 class="main-title italic">Happy Birthday, Satrio 🤍</h1>
+            <p class="body-desc text-dim">Before opening this little surprise,<br>please enter the secret PIN.</p>
+            
+            <div class="pin-field-wrapper">
+                <input type="password" id="app-pin-input" maxlength="4" placeholder="••••" autocomplete="off" inputmode="numeric">
+                <p id="pin-error-hint" class="error-msg hidden">Oops... try today's date 🤍</p>
+            </div>
+            
+            <button id="app-unlock-btn" class="action-btn">Unlock</button>
+        </div>
+    </section>
+
+    <section id="page-countdown" class="page hidden">
+        <div class="app-card text-center">
+            <div id="interpolation-number" class="counter-metric">0</div>
+            <div id="interpolation-date" class="date-metric hidden">17 July 2026</div>
+        </div>
+    </section>
+
+    <section id="page-main" class="page hidden">
+        <div class="app-card text-center">
+            <h1 class="main-title stage-fade">Happy Birthday Sayanggg ❤️</h1>
+            <div class="body-desc text-dim stage-fade delay-v1">
+                <p>Boleh dibuka ya satu persatu menu nya.</p>
+                <p>Semoga kamu sukaa 🤍</p>
+            </div>
+            
+            <div class="navigation-hub stage-fade delay-v2">
+                <button class="action-btn menu-nav-btn" data-route="page-journey">Our Journey 🤍</button>
+                <button class="action-btn menu-nav-btn" data-route="page-wish">Birthday Wish 🎂</button>
+                <button class="action-btn menu-nav-btn" data-route="page-message">Message Your Girlfriend 💌</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-journey" class="page hidden">
+        <div class="app-card text-center">
+            <h2 class="main-title nested-title">Our Journey 🤍</h2>
+            
+            <div class="responsive-video-box">
+                <iframe 
+                    id="journey-iframe-player"
+                    src="https://www.youtube.com/embed/YOUR_JOURNEY_VIDEO_ID?enablejsapi=1&rel=0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+            
+            <button class="action-btn view-back-btn" data-fallback="page-main">Back</button>
+        </div>
+    </section>
+
+    <section id="page-wish" class="page hidden">
+        <div class="app-card text-center">
+            <div id="wish-video-viewport">
+                <h2 class="main-title nested-title">Birthday Wish ❤️</h2>
+                <div class="responsive-video-box">
+                    <iframe 
+                        id="wish-iframe-player"
+                        src="https://www.youtube.com/embed/YOUR_WISH_VIDEO_ID?enablejsapi=1&rel=0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <button class="action-btn view-back-btn" data-fallback="page-main">Back</button>
+            </div>
+
+            <div id="wish-letter-viewport" class="premium-glass-card hidden">
+                <div class="letter-body-content">
+                    <p>Maaciww udah buka yaaa,<br>ditonton gak itu videonyaaa. 🤍</p>
+                    <p class="letter-prominent-text">Happy Birthday,<br>Mas Iooo akuu 🤍</p>
+                    <p class="letter-sign-off">Love,</p>
+                    <p class="letter-author-tag">Yolanda F.</p>
+                </div>
+                <button class="action-btn view-back-btn" data-fallback="page-main">Back to Home</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-message" class="page hidden">
+        <div class="app-card text-center">
+            <h2 class="main-title nested-title">Message Your Girlfriend 🤍</h2>
+            <p class="body-desc text-dim element-mb-layout">Do you want to reply now?<br>Were you touched? 🤍</p>
+            
+            <div class="navigation-hub">
+                <button id="whatsapp-trigger-node" class="action-btn action-btn-accent">Send WhatsApp Message</button>
+                <button class="action-btn view-back-btn" data-fallback="page-main">Back</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="script.js"></script>
+</body>
+</html>
